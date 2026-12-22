@@ -34,7 +34,7 @@
     "@tanstack/react-query": "5.90.17",
     "@tanstack/react-virtual": "3.13.24",
     "alfaaz": "1.1.0",
-    "axios": "1.16.0",
+    "axios": "1.21.0",
     "blueimp-load-image": "5.16.0",
     "clsx": "2.1.1",
     "file-saver": "2.0.5",
