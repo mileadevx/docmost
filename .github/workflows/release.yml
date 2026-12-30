@@ -27,7 +27,7 @@ jobs:
           - platform: linux/arm64
             runner: ubuntu-24.04-arm
             suffix: arm64
-    runs-on: ${{ matrix.runner }}
+    runs-on: ${{ matrix.runner == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.runner == 'ubuntu-24.04-arm' && vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2404-arm' || matrix.runner }}
     steps:
       - name: Generate token
         id: app-token
@@ -103,7 +103,7 @@ jobs:
 
   release:
     needs: build
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - name: Download digests
         uses: actions/download-artifact@v4
